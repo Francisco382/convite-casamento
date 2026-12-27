@@ -1003,7 +1003,7 @@
       <div class="schedule-item">
         <div class="schedule-time">13h00</div>
         <div class="schedule-info">
-          <h3>Almoço dos noivos</h3>
+          <h3>Recepção</h3>
           <p>Um almoço intimista, preparado com carinho para celebrarmos nossa união com pessoas especiais.</p>
           <div class="address">Raízes Tucuruvi · Jacarandá<br>Av. Guapira, 117 · Tucuruvi</div>
           <a class="outline-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ra%C3%ADzes+Tucuruvi+Jacarand%C3%A1+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">Ver localização ↗️</a>
@@ -1016,7 +1016,7 @@
         <div class="script-title">com carinho</div>
         <h2 class="main-title">Construindo nossa história</h2>
         <div class="ornament"></div>
-        <p class="gift-intro">A sua presença é o nosso maior presente. Mas, caso deseje nos presentear, preparamos algumas sugestões simbólicas para contribuir com os nossos sonhos e com essa nova etapa das nossas vidas.</p>
+        <p class="gift-intro">Como forma de presente, preparamos algumas cotas simbólicas para vocês fazerem parte dos nossos sonhos e dessa nova etapa das nossas vidas.</p>
       </div>
       <div class="gift-list">
         <div class="gift-item"><div><h3>Café da manhã a dois</h3><small>Pequenos momentos especiais</small></div><span class="gift-price">R$ 80</span></div>
@@ -1027,11 +1027,11 @@
       </div>
       <div class="pix-box">
         <span class="eyebrow">Contribuição via PIX</span>
-        <p>Se preferir, fique à vontade para nos presentear com um valor de sua escolha.</p>
+        <p>Também é possível nos presentear com um valor de sua escolha.</p>
         <div class="pix-key" id="pixKeyText">451.610.188-28</div>
         <button class="outline-btn" id="copyPixBtn" type="button" style="width:100%">Copiar chave PIX</button>
       </div>
-      <p class="thanks center">Obrigado por fazer parte da nossa história!</p>
+      <p class="thanks center">Agradecemos por fazer parte da nossa história</p>
       <div class="signature center">Larissa &amp; Vinicius</div>
     </section>
 
@@ -1047,6 +1047,7 @@
           <strong id="guestName">Carregando convite...</strong>
         </div>
         <div class="form-group">
+          <input id="guestNameInput" name="nome" type="text" placeholder="Seu nome completo" maxlength="120" autocomplete="name" required>
           <input id="guestPhone" name="telefone" type="tel" placeholder="Telefone / WhatsApp (opcional)" maxlength="30" autocomplete="tel">
         </div>
         <span class="eyebrow" style="margin-bottom:8px">Estará conosco?</span>
@@ -1253,6 +1254,7 @@
 
       const payload = {
         codigo: inviteCode.toUpperCase(),
+        nome: byId("guestNameInput").value.trim(),
         telefone: byId("guestPhone").value.trim(),
         confirmado: attendanceStatus,
         acompanhantes: attendanceStatus === "Sim" ? Number(companionSelect.value) : 0,
