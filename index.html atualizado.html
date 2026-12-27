@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5B2D25">
+  <meta name="description" content="Celebre conosco o casamento de Larissa e Vinicius. 27 de fevereiro de 2027.">
+  <title>Larissa & Vinicius | Nosso Casamento</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brown:#5B2D25; --brown-deep:#43201A; --brown-lift:#6E382D;
+      --paper:#FBF8F5; --white:#fff; --ink:#4B2620; --ink-soft:#85635A;
+      --accent:#9B5E49; --line:#E8DCD3; --gold:#B88E6F;
+      --serif:"Cormorant Garamond",Georgia,serif;
+      --script:"Pinyon Script",cursive; --sans:"Montserrat",Arial,sans-serif;
+      --shadow:0 18px 55px rgba(60,30,22,.14);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#E9E3DE;color:var(--ink);font-family:var(--serif);line-height:1.65;-webkit-font-smoothing:antialiased}
+    body.locked{overflow:hidden}
+    button,input,select{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .site{width:100%;max-width:520px;margin:0 auto;background:var(--paper);box-shadow:var(--shadow);overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.75,.25,1)}
+    body.invite-revealed .site{opacity:1;transform:translateY(0)}
+    section{padding:62px 30px;border-bottom:1px solid var(--line)}
+    .eyebrow{display:block;margin:0 0 15px;color:var(--ink-soft);font:500 .64rem/1.7 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+    .script-title{color:var(--accent);font:400 3rem/1 var(--script);margin-bottom:8px}
+    .main-title{color:var(--ink);font:500 2.5rem/1.08 var(--serif);margin:0 0 24px}
+    p{color:var(--ink-soft);font-size:1.05rem;margin:0 0 17px}
+    .center{text-align:center}
+    .envelope-overlay{position:fixed;inset:0;z-index:9999;overflow:hidden;background-color:#7A4A38;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(circle at 50% 45%,#8A5640 0%,#6F4130 70%,#5A3325 100%);transition:opacity 1s ease .25s,visibility 1s ease .25s,transform 1.2s ease}
+    .envelope-overlay.opened{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.06)}
+    .env-folds{position:absolute;inset:0;width:100%;height:100%}
+    .env-folds line{stroke:rgba(255,230,205,.16);stroke-width:1.2}
+    .env-folds .shade{fill:rgba(40,18,10,.13)}
+    .env-folds .twine-base{stroke:#D6BC98;stroke-width:3.2}
+    .env-folds .twine-twist{stroke:#9C7C58;stroke-width:3.2;stroke-dasharray:2 5}
+    .env-names{position:absolute;top:max(9vh,52px);left:0;right:0;z-index:3;text-align:center;color:#FFF6EC;padding:0 20px;pointer-events:none}
+    .env-names small{display:block;font:600 .68rem var(--serif);letter-spacing:.34em;text-transform:uppercase;opacity:.9}
+    .env-names h1{margin:10px 0 0;font:italic 500 3.5rem/1 var(--serif);text-shadow:0 2px 14px rgba(30,12,6,.35)}
+    .env-names h1 .and{display:block;font-size:1.7rem;line-height:1.25}
+    .seal-wrap{position:absolute;top:50%;left:50%;z-index:4;transform:translate(-50%,-50%);width:220px}
+    .seal{display:block;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;filter:drop-shadow(0 9px 14px rgba(25,10,5,.5));transition:transform .3s ease;animation:breathe 2.6s ease-in-out infinite}
+    .seal:hover{transform:scale(1.06)}
+    .seal svg{display:block;width:104px;height:104px}
+    .open-arc{display:block;width:220px;height:74px;margin:-4px auto 0;pointer-events:none;overflow:visible}
+    .open-arc text{fill:#FFF6EC;font:600 11.5px var(--serif);letter-spacing:.28em}
+    @keyframes breathe{50%{transform:scale(1.045)}}
+    .opened .seal{animation:none;transform:scale(.82);transition:transform .5s ease}
+    .hero{position:relative;height:min(58vh,460px);min-height:340px;overflow:hidden}
+    .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(40,20,14,.38),transparent 55%)}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:22%;z-index:1;background:linear-gradient(180deg,transparent,var(--paper))}
+    .hero-names{position:absolute;top:46px;left:0;right:0;z-index:2;text-align:center;color:#fff;padding:0 20px;text-shadow:0 2px 16px rgba(30,12,6,.45)}
+    .hero-names small{display:block;font:600 .68rem var(--serif);letter-spacing:.34em;text-transform:uppercase}
+    .hero-names span.names{display:block;margin-top:8px;font:italic 500 3rem/1.05 var(--serif)}
+    .hero-names .and{font-size:1.5rem;margin:0 .18em}
+    .arch-wrap{position:relative;z-index:3;margin-top:-125px;padding:0 22px}
+    .arch{width:100%;border-radius:999px;text-align:center;color:#FBEFE6;padding:40px 25px 45px;background:linear-gradient(170deg,var(--brown-lift),var(--brown) 40%,var(--brown-deep));box-shadow:0 22px 50px rgba(60,28,20,.32)}
+    .arch p{color:#F0DDD0;margin:0}
+    .monogram{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 24px;border:1px solid rgba(251,239,230,.55);border-radius:50%;font:italic 500 1.7rem/1 var(--serif)}
+    .verse {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.9;
+    color: #5f5f5f;
+}
+
+.verse .texto-versiculo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.4rem;
+    font-weight: 400;
+}
+
+.verse b {
+    display: block;
+    margin-top: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 4px;
+    font-size: 1rem;
+    color: #8b6f6f;
+}
+
+    .arch-names{margin:0 0 18px;font:italic 500 2.8rem/1.05 var(--serif);color:#fff}
+    .arch-names .and{display:block;font-size:1.5rem;line-height:1.2}
+    .full-names{display:block;margin:0 auto 28px;max-width:260px;font:500 .65rem/1.9 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#E3CBBB}
+    .arch-label{display:block;margin-bottom:14px;color:#F0DDD0;font:600 .7rem/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+    .arch-date .day{display:block;font:500 .75rem var(--sans);letter-spacing:.25em;text-transform:uppercase;color:#E3CBBB}
+    .arch-date .big{display:block;margin:10px 0;font:italic 500 2.3rem/1.1 var(--serif);color:#fff}
+    .arch-date .hour{display:block;font:600 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#E3CBBB}
+    .parents{max-width:280px;margin:0 auto 28px;text-align:center;color:#F0DDD0;font-size:.95rem;line-height:1.7}
+    .parents div+div{margin-top:14px}
+    .caps{display:block;text-align:center;font:500 .72rem var(--sans);letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft);margin-top:-4px}
+    .waiting>img{display:block;width:100%;max-height:330px;object-fit:cover;margin:28px auto 0}
+    .countdown{background:#F3ECE6;text-align:center}
+    .countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .time-box{padding:15px 5px;border:1px solid var(--line);background:rgba(255,255,255,.55)}
+    .time-number{display:block;font:500 2rem/1.1 var(--serif);color:var(--brown)}
+    .time-label{display:block;margin-top:6px;font:500 .55rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+    .drop-cap:first-letter{float:left;font:500 3.4rem/.8 var(--serif);padding:7px 7px 0 0;color:var(--accent)}
+    .schedule-item{display:grid;grid-template-columns:70px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+    .schedule-time{font:500 1.15rem var(--serif);color:var(--accent)}
+    .schedule-info h3,.gift-item h3{margin:0 0 7px;font:600 1.35rem var(--serif);color:var(--ink)}
+    .schedule-info p{font-size:.98rem}
+    .address{font:500 .72rem/1.8 var(--sans);color:var(--ink-soft);margin:12px 0}
+    .outline-btn{display:inline-block;border:1px solid var(--gold);border-radius:2px;padding:10px 17px;background:transparent;color:var(--brown);font:600 .65rem var(--sans);letter-spacing:.08em;text-decoration:none;cursor:pointer}
+    .palette{display:flex;justify-content:center;gap:12px;margin:28px 0}
+    .swatch{width:34px;height:34px;border-radius:50%;border:1px solid rgba(75,38,32,.12);box-shadow:0 3px 8px rgba(0,0,0,.08)}
+    .dress-card{padding:22px;background:#F4EDE7;border:1px solid var(--line)}
+    .dress-card p{font-size:.95rem}
+    .ornament{width:55px;height:1px;background:var(--gold);margin:20px auto}
+    .gift-intro{text-align:center}
+    .gift-list{margin:28px 0}
+    .gift-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+    .gift-item h3{font-size:1.2rem;margin:0}
+    .gift-item small{font:400 .65rem var(--sans);color:var(--ink-soft)}
+    .gift-price{white-space:nowrap;font:600 .9rem var(--sans);color:var(--accent)}
+    .pix-box{padding:22px;background:#F4EDE7;text-align:center;border:1px solid var(--line)}
+    .pix-key{font:600 1.1rem var(--sans);letter-spacing:.08em;color:var(--brown);margin:15px 0}
+    .thanks{margin:28px 0 5px}
+    .signature{font:400 2.5rem var(--script);color:var(--accent)}
+    .rsvp-card{padding:24px 20px;background:#F4EDE7;border:1px solid var(--line)}
+    .form-group{margin-bottom:16px}
+    .form-group input,.form-group select{width:100%;min-height:49px;padding:12px 14px;border:1px solid #DCCBC0;border-radius:2px;background:#fff;color:var(--ink);font:400 .78rem var(--sans)}
+    .form-group input::placeholder{color:#9A8278}
+    .guest-welcome{padding:15px;margin-bottom:20px;background:#fff;border-left:3px solid var(--gold)}
+    .guest-welcome span{display:block;font:500 .6rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+    .guest-welcome strong{display:block;margin-top:4px;font:600 1.35rem var(--serif);color:var(--brown)}
+    .rsvp-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .rsvp-btn{min-height:48px;padding:10px 8px;border:1px solid #DCCBC0;background:#fff;color:var(--ink-soft);font:500 .65rem var(--sans);cursor:pointer}
+    .rsvp-btn.active{border-color:var(--brown);background:var(--brown);color:#fff}
+    .submit-btn{width:100%;min-height:52px;margin-top:12px;border:0;background:var(--brown);color:#fff;font:600 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+    .submit-btn:disabled{opacity:.55;cursor:wait}
+    .form-message{display:none;margin-top:18px;padding:15px;background:#fff;border:1px solid var(--line);color:var(--ink);font:500 .8rem/1.7 var(--sans)}
+    .form-message.show{display:block}
+    .form-message.error{border-color:#B96B5B;color:#8D3529}
+    .form-message p{font:400 .85rem/1.7 var(--sans);margin:7px 0 0}
+    .footer{padding:55px 25px;text-align:center;background:var(--brown-deep)}
+    .footer .script-title{color:#E7C8B1}
+    .couple-names{margin:8px 0 18px;color:#fff;font:italic 500 2.3rem var(--serif)}
+    .footer .eyebrow{color:#E3CBBB}
+    [hidden]{display:none!important}
+    @media(max-width:480px){
+      section{padding:52px 24px}
+      .hero{height:340px}
+      .arch-wrap{margin-top:-80px;padding:0 12px}
+      .arch{padding:40px 20px 45px}
+      .arch-names{font-size:2.4rem}
+      .verse{font-size:.9rem;line-height:1.7}
+      .countdown-grid{gap:5px}
+      .time-number{font-size:1.65rem}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    /* Nova abertura: envelope floral 9:16 */
+    .envelope-overlay{
+      background:#f5ecdc;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      perspective:1400px;
+      transition:opacity .85s ease 1.25s,visibility .85s ease 1.25s,transform 1s ease 1.25s;
+    }
+    .envelope-overlay .envelope-art{
+      display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+      transform-origin:50% 55%;
+    }
+    /* Aba de papel que se ergue depois que o lacre é rompido. */
+    .envelope-flap{
+      position:absolute;z-index:2;top:32.5%;left:50%;width:min(100vw,56.5vh);height:23%;
+      clip-path:polygon(0 0,100% 0,50% 100%);
+      transform:translateX(-50%) rotateX(0deg);transform-origin:50% 0;
+      background:linear-gradient(180deg,#fff9ed 0%,#f6ead6 65%,#e9d8bd 100%);
+      filter:drop-shadow(0 8px 9px rgba(83,55,27,.2));backface-visibility:hidden;
+    }
+    .seal-motion{
+      position:absolute;z-index:4;top:57%;left:50%;width:clamp(104px,29vw,150px);aspect-ratio:1;
+      transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;
+      color:#5b351b;font:500 clamp(2.5rem,8vw,3.5rem)/1 var(--serif);
+      background:radial-gradient(circle at 35% 28%,#f5d59a 0%,#c28b45 42%,#8d5928 72%,#e0b56d 83%,#9a642e 100%);
+      border:5px ridge #c99550;box-shadow:0 8px 16px rgba(71,42,17,.35),inset 0 0 0 3px rgba(255,232,183,.65);
+      text-shadow:0 1px 1px rgba(255,232,183,.7);pointer-events:none;
+    }
+    .seal-motion small{position:absolute;bottom:17%;font:1.1rem var(--serif);letter-spacing:.08em}
+    .envelope-overlay .envelope-open-hit{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;padding:0;margin:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .envelope-overlay .envelope-open-hit:focus-visible{outline:3px solid #9b6b36;outline-offset:-8px}
+    .envelope-overlay.opening .seal-motion{animation:sealBreak .65s cubic-bezier(.2,.8,.3,1) forwards}
+    .envelope-overlay.opening .envelope-flap{animation:flapLift 1.15s .35s cubic-bezier(.2,.75,.25,1) forwards}
+    .envelope-overlay.opening .envelope-art{animation:envelopeDrift 1.5s 1s ease forwards}
+    .envelope-overlay.opened{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.035);transition:opacity .85s ease,visibility .85s ease,transform 1s ease}
+    @keyframes sealBreak{0%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-50%) scale(1.13) rotate(-8deg)}65%{transform:translate(-50%,-50%) scale(.9) rotate(7deg);opacity:1}100%{transform:translate(-50%,-50%) scale(.25) rotate(18deg);opacity:0}}
+    @keyframes flapLift{0%{transform:translateX(-50%) rotateX(0deg);opacity:1}100%{transform:translateX(-50%) rotateX(-175deg);opacity:.05}}
+    @keyframes envelopeDrift{0%{transform:scale(1);opacity:1}100%{transform:scale(1.045);opacity:0}}
+    @media(min-aspect-ratio:9/16){.envelope-overlay .envelope-art{object-fit:contain}}
+    @media(prefers-reduced-motion:reduce){.envelope-overlay.opening .seal-motion,.envelope-overlay.opening .envelope-flap,.envelope-overlay.opening .envelope-art{animation-duration:.01ms!important;animation-delay:0ms!important}}
+  </style>
+</head>
+
+<body class="locked">
+  <div class="envelope-overlay" id="envelopeOverlay" aria-label="Envelope do convite de casamento">
+    <img class="envelope-art" src="envelope_lv.png" alt="Envelope de casamento em papel marfim, com flores brancas e selo dourado com as iniciais L V">
+    <div class="envelope-flap" aria-hidden="true"></div>
+    <div class="seal-motion" aria-hidden="true">L V<small>♡</small></div>
+    <button class="envelope-open-hit" id="openEnvelope" type="button" aria-label="Toque no selo para abrir o convite"></button>
+  </div>
+
+  <main class="site" id="inviteContent">
+    <header class="hero">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Celebração de casamento">
+      <div class="hero-names"><small>Casamento de</small><span class="names">Larissa <span class="and">e</span> Vinicius</span></div>
+    </header>
+
+    <div class="arch-wrap">
+      <div class="arch">
+        <div class="monogram" aria-hidden="true">L V</div>
+        <p class="verse">
+          <span class="texto-versiculo">
+              “Assim, permanecem agora estes três: a fé,
+              a esperança e o amor. O maior deles,
+              porém, é o amor.”
+          </span>
+      
+          <b>1 CORÍNTIOS 13:13</b>
+      </p>
+        <div class="center">
+          <span class="eyebrow">Juntamente com seus pais</span>
+          <div class="parents">
+            <div>Amildo Pereira Junior &amp; Ivanete Dias Pereira</div>
+            <div>Marcelo Augusto Rosa da Silva &amp; Marli dos Santos Francisco da Silva</div>
+          </div>
+        </div>
+        <h1 class="arch-names">Larissa<span class="and">e</span>Vinicius</h1>
+        <span class="full-names">Larissa Caroline Dias Pereira<br>Vinicius Francisco da Silva</span>
+        <span class="arch-label">Convidam para celebrar seu casamento</span>
+        <div class="arch-date"><span class="day">Sábado</span><span class="big">27. fev. 2027</span><span class="hour">Às 11h</span></div>
+      </div>
+    </div>
+
+    <section class="waiting center">
+      <div class="script-title">Esperamos</div>
+      <span class="caps">por você!</span>
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Detalhes de uma celebração de casamento" loading="lazy">
+    </section>
+
+    <section class="countdown">
+      <div class="countdown-grid" aria-label="Contagem regressiva">
+        <div class="time-box"><span class="time-number" id="days">000</span><span class="time-label">Dias</span></div>
+        <div class="time-box"><span class="time-number" id="hours">00</span><span class="time-label">Horas</span></div>
+        <div class="time-box"><span class="time-number" id="minutes">00</span><span class="time-label">Minutos</span></div>
+        <div class="time-box"><span class="time-number" id="seconds">00</span><span class="time-label">Segundos</span></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="eyebrow">Capítulo I</span>
+      <div class="script-title">nossa história</div>
+      <h2 class="main-title">Uma história escrita a dois.</h2>
+      <p class="drop-cap">Nos conhecemos e, pouco a pouco, uma conversa simples se transformou em horas de risadas, planos compartilhados e na certeza de que tínhamos encontrado alguém especial.</p>
+      <p>Vieram os momentos, as conquistas e os sonhos construídos lado a lado. Agora queremos celebrar o início de um novo capítulo ao lado de pessoas que fazem parte da nossa história.</p>
+    </section>
+
+    <section id="programacao">
+      <div class="script-title">o grande dia</div><h2 class="main-title">Programação</h2>
+      <div class="schedule-item">
+        <div class="schedule-time">11h00</div><div class="schedule-info">
+          <h3>Casamento civil</h3><p>A celebração que marcará oficialmente o início da nossa nova jornada.</p>
+          <div class="address">Cartório Tucuruvi<br>Av. Nova Cantareira, 2503 · Tucuruvi</div>
+          <a class="outline-btn" href="https://www.google.com/maps/place/Av.+Nova+Cantareira,+2503+-+Tucuruvi,+S%C3%A3o+Paulo+-+SP,+02341-000/@-23.47623,-46.6146215,17z/" target="_blank" rel="noopener noreferrer">Ver localização ↗</a>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">13h00</div><div class="schedule-info">
+          <h3>Recepção</h3><p>Um almoço intimista, preparado com carinho para celebrarmos nossa união com pessoas especiais.</p>
+          <div class="address">Raízes Tucuruvi · Jacarandá<br>Av. Guapira, 117 · Tucuruvi</div>
+          <a class="outline-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ra%C3%ADzes+Tucuruvi+Jacarand%C3%A1+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">Ver localização ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="center"><div class="script-title">para vestir</div><h2 class="main-title">Traje social completo</h2>
+        <p>Para tornar esse momento ainda mais especial, sugerimos traje social completo. Nossa celebração foi planejada com carinho e ficará ainda mais bonita com todos elegantes para esse grande dia.</p>
+      </div>
+      <div class="palette" aria-label="Paleta sugerida">
+        <span class="swatch" style="background:#F3E7D8" title="Champagne"></span><span class="swatch" style="background:#DAB7A3" title="Terracota suave"></span><span class="swatch" style="background:#E6D0D5" title="Rosa nude"></span><span class="swatch" style="background:#B79C87" title="Fendi"></span><span class="swatch" style="background:#C9C2B8" title="Cinza bege"></span>
+      </div>
+      <div class="dress-card">
+        <p><strong>Homens</strong><br>Terno ou costume completo, camisa social, sapato social e, opcionalmente, gravata.</p>
+        <p><strong>Mulheres</strong><br>Vestido longo ou midi, conjuntos sociais ou alfaiataria elegante.</p>
+        <p class="center"><em>Pedimos gentilmente que branco, off-white, marfim e tons muito próximos sejam reservados exclusivamente à noiva.</em></p>
+      </div>
+    </section>
+
+    <section id="presentes">
+      <div class="center"><div class="script-title">com carinho</div><h2 class="main-title">Construindo nossa história</h2><div class="ornament"></div>
+        <p class="gift-intro">Como forma de presente, preparamos algumas cotas simbólicas para vocês fazerem parte dos nossos sonhos e dessa nova etapa das nossas vidas.</p>
+      </div>
+      <div class="gift-list">
+        <div class="gift-item"><div><h3>Café da manhã a dois</h3><small>Pequenos momentos especiais</small></div><span class="gift-price">R$ 80</span></div>
+        <div class="gift-item"><div><h3>Um brinde aos noivos</h3><small>Celebrando o nosso amor</small></div><span class="gift-price">R$ 120</span></div>
+        <div class="gift-item"><div><h3>Jantar romântico</h3><small>Criando novas memórias</small></div><span class="gift-price">R$ 200</span></div>
+        <div class="gift-item"><div><h3>Um mimo para o nosso lar</h3><small>Construindo nossa história</small></div><span class="gift-price">R$ 300</span></div>
+        <div class="gift-item"><div><h3>Um pedacinho do futuro</h3><small>Realizando nossos sonhos</small></div><span class="gift-price">R$ 500</span></div>
+      </div>
+      <div class="pix-box"><span class="eyebrow">Contribuição via PIX</span><p>Também é possível nos presentear com um valor de sua escolha.</p><div class="pix-key" id="pixKeyText">451.610.188-28</div><button class="outline-btn" id="copyPixBtn" type="button" style="width:100%">Copiar chave PIX</button></div>
+      <p class="thanks center">Agradecemos por fazer parte da nossa história</p><div class="signature center">Larissa &amp; Vinicius</div>
+    </section>
+
+    <section id="rsvp">
+      <div class="center"><div class="script-title">esperamos você</div><h2 class="main-title">Confirme sua presença</h2><p>Será uma alegria compartilhar esse dia com você.</p></div>
+      <form class="rsvp-card" id="rsvpForm">
+        <div class="guest-welcome"><span>Este convite foi preparado para</span><strong id="guestName">Carregando convite...</strong></div>
+        <div class="form-group"><input id="guestNameInput" name="nome" type="text" placeholder="Seu nome completo" maxlength="120" autocomplete="name" required></div>
+        <div class="form-group"><input id="guestPhone" name="telefone" type="tel" placeholder="Telefone / WhatsApp (opcional)" maxlength="30" autocomplete="tel"></div>
+        <span class="eyebrow" style="margin-bottom:8px">Estará conosco?</span>
+        <div class="rsvp-options">
+          <button class="rsvp-btn active" type="button" data-status="Sim" aria-pressed="true">Com alegria, sim</button>
+          <button class="rsvp-btn" type="button" data-status="Não" aria-pressed="false">Infelizmente, não</button>
+        </div>
+        <div class="form-group" style="margin-top:24px"><select id="companions" name="acompanhantes" aria-label="Quantidade de acompanhantes" disabled><option value="0">Apenas eu</option></select></div>
+        <button class="submit-btn" type="submit" id="submitBtn" disabled>Carregando convite...</button>
+        <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <footer class="footer"><div class="footer-content"><div class="script-title">até breve,</div><h2 class="couple-names">Larissa &amp; Vinicius</h2><span class="eyebrow">27 de fevereiro de 2027</span></div></footer>
+  </main>
+
+  <script>
+    /*
+      CONFIGURAÇÃO:
+      Se o frontend e a API estiverem no mesmo domínio, deixe API_URL = "".
+      Se estiverem em serviços separados, informe aqui a URL BASE da API,
+      sem / no final. Exemplo: https://sua-api.onrender.com
+    */
+    const API_URL = (window.RSVP_API_URL || "").replace(/\/$/, "");
+
+    const weddingDate = new Date(2027, 1, 27, 11, 0, 0).getTime();
+    const byId = (id) => document.getElementById(id);
+
+    function updateCountdown() {
+      const diff = weddingDate - Date.now();
+      const values = diff > 0 ? {
+        days: Math.floor(diff / 86400000),
+        hours: Math.floor((diff % 86400000) / 3600000),
+        minutes: Math.floor((diff % 3600000) / 60000),
+        seconds: Math.floor((diff % 60000) / 1000)
+      } : { days: 0, hours: 0, minutes: 0, seconds: 0 };
+
+      byId("days").textContent = values.days;
+      byId("hours").textContent = String(values.hours).padStart(2, "0");
+      byId("minutes").textContent = String(values.minutes).padStart(2, "0");
+      byId("seconds").textContent = String(values.seconds).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Abertura animada: o lacre se rompe, a aba se ergue e o convite é revelado.
+    const overlay = byId("envelopeOverlay");
+    const openButton = byId("openEnvelope");
+    openButton.addEventListener("click", () => {
+      if (overlay.classList.contains("opening")) return;
+      openButton.disabled = true;
+      overlay.classList.add("opening");
+      window.setTimeout(() => {
+        document.body.classList.add("invite-revealed");
+        document.body.classList.remove("locked");
+        window.scrollTo({ top: 0, behavior: "instant" });
+        overlay.classList.add("opened");
+      }, 1250);
+      window.setTimeout(() => overlay.remove(), 2250);
+    });
+
+    // Copiar PIX
+    byId("copyPixBtn").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      const pixKey = byId("pixKeyText").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(pixKey);
+        button.textContent = "Chave PIX copiada!";
+      } catch {
+        window.prompt("Copie a chave PIX:", pixKey);
+        button.textContent = "Copie a chave exibida";
+      }
+      window.setTimeout(() => button.textContent = "Copiar chave PIX", 2500);
+    });
+
+    const form = byId("rsvpForm");
+    const submitBtn = byId("submitBtn");
+    const formMessage = byId("formMessage");
+    const companionSelect = byId("companions");
+    const inviteCode = new URLSearchParams(window.location.search).get("codigo");
+    let attendanceStatus = "Sim";
+    let inviteLoaded = false;
+
+    function showMessage(message, isError = false) {
+      formMessage.textContent = message;
+      formMessage.classList.toggle("error", isError);
+      formMessage.classList.add("show");
+    }
+
+    function setCompanionOptions(maximum) {
+      companionSelect.innerHTML = "";
+      for (let i = 0; i <= maximum; i++) {
+        const option = document.createElement("option");
+        option.value = String(i);
+        option.textContent = i === 0 ? "Apenas eu" : `Eu + ${i} acompanhante${i > 1 ? "s" : ""}`;
+        companionSelect.appendChild(option);
+      }
+    }
+
+    async function loadInvite() {
+      if (!inviteCode) {
+        byId("guestName").textContent = "Convite não identificado";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Link de convite inválido";
+        showMessage("Abra o convite pelo link individual que você recebeu no WhatsApp. O endereço precisa conter o código do convite.", true);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/api/convite/${encodeURIComponent(inviteCode)}`);
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.detail || "Não foi possível localizar este convite.");
+
+        byId("guestName").textContent = result.nome;
+        setCompanionOptions(Number(result.acompanhantes_previstos) || 0);
+        companionSelect.disabled = false;
+        inviteLoaded = true;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar confirmação";
+      } catch (error) {
+        byId("guestName").textContent = "Convite não encontrado";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Convite indisponível";
+        showMessage(error.message.includes("Failed to fetch")
+          ? "Não foi possível conectar à API. Confira a URL da API e a configuração de CORS."
+          : error.message, true);
+      }
+    }
+
+    // Seleção de presença
+    document.querySelectorAll(".rsvp-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        attendanceStatus = button.dataset.status;
+        document.querySelectorAll(".rsvp-btn").forEach(item => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        companionSelect.disabled = attendanceStatus === "Não" || !inviteLoaded;
+        if (attendanceStatus === "Não") companionSelect.value = "0";
+      });
+    });
+
+    // Envio compatível com o modelo RsvpCreate do main.py
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!inviteLoaded || !inviteCode) {
+        showMessage("Não foi possível validar seu convite. Atualize a página e tente novamente.", true);
+        return;
+      }
+
+      formMessage.classList.remove("show");
+      const payload = {
+        codigo: inviteCode.toUpperCase(),
+        nome: byId("guestNameInput").value.trim(),
+        telefone: byId("guestPhone").value.trim(),
+        confirmado: attendanceStatus,
+        acompanhantes: attendanceStatus === "Sim" ? Number(companionSelect.value) : 0
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+      try {
+        const response = await fetch(`${API_URL}/api/rsvp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.detail || "Não foi possível registrar sua resposta.");
+
+        form.querySelectorAll(".form-group, .eyebrow, .rsvp-options, .submit-btn").forEach(el => el.hidden = true);
+        const confirmation = document.createElement("div");
+        confirmation.innerHTML = "<strong>Resposta registrada com sucesso!</strong>";
+        const paragraph = document.createElement("p");
+        paragraph.textContent = `Obrigado, ${result.nome || byId("guestName").textContent}. Estamos muito felizes por compartilhar esse momento com você.`;
+        formMessage.replaceChildren(confirmation, paragraph);
+        formMessage.classList.remove("error");
+        formMessage.classList.add("show");
+      } catch (error) {
+        showMessage(error.message.includes("Failed to fetch")
+          ? "Não foi possível conectar ao servidor. Verifique se a API está publicada e tente novamente."
+          : error.message, true);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Tentar novamente";
+      }
+    });
+
+    loadInvite();
+  </script>
+</body>
+</html>
