@@ -888,7 +888,17 @@
         animation-delay: 0ms !important;
       }
     }
+
+    .pix-modal { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.55); padding: 18px; }
+    .pix-modal.open { display: flex; }
+    .pix-modal-card { background: var(--paper); color: var(--ink); width: 100%; max-width: 430px; border-radius: 22px; padding: 28px 24px; box-shadow: var(--shadow); max-height: 92vh; overflow: auto; }
+    .pix-modal-card h3 { margin: 0 0 6px; font: 600 1.5rem var(--serif); text-align: center; }
+    .pix-modal-card p { text-align: center; }
+    .pix-modal-card input, .pix-modal-card textarea { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: #fff; color: var(--ink); }
+    .pix-modal-card textarea { min-height: 92px; resize: vertical; }
+    .pix-close { float: right; border: none; background: transparent; font-size: 1.3rem; cursor: pointer; color: var(--ink-soft); }
   </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 
 <body class="locked">
@@ -1019,17 +1029,17 @@
         <p class="gift-intro">Como forma de presente, preparamos algumas cotas simbólicas para vocês fazerem parte dos nossos sonhos e dessa nova etapa das nossas vidas.</p>
       </div>
       <div class="gift-list">
-        <div class="gift-item"><div><h3>Café da manhã a dois</h3><small>Pequenos momentos especiais</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e7520400005303986540580.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63047C02" title="Copiar Pix de R$ 80">R$ 80</button></div>
-        <div class="gift-item"><div><h3>Um brinde aos noivos</h3><small>Celebrando o nosso amor</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406120.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63045CF1" title="Copiar Pix de R$ 120">R$ 120</button></div>
-        <div class="gift-item"><div><h3>Jantar romântico</h3><small>Criando novas memórias</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406200.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63048934" title="Copiar Pix de R$ 200">R$ 200</button></div>
-        <div class="gift-item"><div><h3>Um mimo para o nosso lar</h3><small>Construindo nossa história</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406300.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***6304E92D" title="Copiar Pix de R$ 300">R$ 300</button></div>
-        <div class="gift-item"><div><h3>Um pedacinho do futuro</h3><small>Realizando nossos sonhos</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406500.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***6304B95A" title="Copiar Pix de R$ 500">R$ 500</button></div>
+        <div class="gift-item"><div><h3>Café da manhã a dois</h3><small>Pequenos momentos especiais</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e7520400005303986540580.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63047C02" data-valor="80" data-cota="Café da manhã a dois" title="Presentear com R$ 80">R$ 80</button></div>
+        <div class="gift-item"><div><h3>Um brinde aos noivos</h3><small>Celebrando o nosso amor</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406120.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63045CF1" data-valor="120" data-cota="Um brinde aos noivos" title="Presentear com R$ 120">R$ 120</button></div>
+        <div class="gift-item"><div><h3>Jantar romântico</h3><small>Criando novas memórias</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406200.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63048934" data-valor="200" data-cota="Jantar romântico" title="Presentear com R$ 200">R$ 200</button></div>
+        <div class="gift-item"><div><h3>Um mimo para o nosso lar</h3><small>Construindo nossa história</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406300.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***6304E92D" data-valor="300" data-cota="Um mimo para o nosso lar" title="Presentear com R$ 300">R$ 300</button></div>
+        <div class="gift-item"><div><h3>Um pedacinho do futuro</h3><small>Realizando nossos sonhos</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406500.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***6304B95A" data-valor="500" data-cota="Um pedacinho do futuro" title="Presentear com R$ 500">R$ 500</button></div>
       </div>
       <div class="pix-box">
         <span class="eyebrow">Contribuição via PIX</span>
         <p>Também é possível nos presentear com um valor de sua escolha.</p>
         <div class="pix-key" id="pixKeyText">9850b536-76d3-40af-91fd-156a804ac4e7</div>
-        <button class="outline-btn" id="copyPixBtn" type="button" style="width:100%">Copiar chave PIX</button>
+        <button class="outline-btn" id="copyPixBtn" type="button" style="width:100%">Presentear com outro valor</button>
       </div>
       <p class="thanks center">Agradecemos por fazer parte da nossa história</p>
       <div class="signature center">Larissa &amp; Vinicius</div>
@@ -1070,6 +1080,27 @@
       </form>
     </section>
 
+
+    <div class="pix-modal" id="pixModal" role="dialog" aria-modal="true" aria-labelledby="pixModalTitle">
+      <div class="pix-modal-card">
+        <button class="pix-close" id="pixClose" type="button" aria-label="Fechar">×</button>
+        <h3 id="pixModalTitle">Presentear os noivos</h3>
+        <p id="pixModalValue"></p>
+        <div id="pixStep1">
+          <input id="pixCustomValue" type="number" min="1" step="0.01" placeholder="Valor que deseja presentear (R$)" hidden>
+          <input id="pixSenderName" type="text" placeholder="Seu nome" maxlength="120">
+          <textarea id="pixMessage" placeholder="Deixe uma mensagem para os noivos (opcional)" maxlength="500"></textarea>
+          <button class="submit-btn" id="pixContinue" type="button" style="width:100%">Continuar para o pagamento</button>
+        </div>
+        <div id="pixStep2" hidden>
+          <div id="pixQr" style="display:flex;justify-content:center;margin:16px 0"></div>
+          <button class="submit-btn" id="pixCopyBtn" type="button" style="width:100%">Copiar código Pix</button>
+          <button class="outline-btn" id="pixPaidBtn" type="button" style="width:100%;margin-top:10px">Já paguei</button>
+        </div>
+        <div class="form-message" id="pixModalMessage" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    </div>
     <footer class="footer">
       <div class="footer-content">
         <div class="script-title">até breve,</div>
@@ -1275,17 +1306,92 @@
     });
 
 
+
+    const pixModal = byId("pixModal");
+    let pixPayloadAtual = "";
+    let pixValorAtual = "";
+    let pixCotaAtual = "";
+    const PLANILHA_URL = "https://script.google.com/macros/s/AKfycbyzTq02Ztlx348qLgbiQhtlmKwYbUsZ0QgdMWWvpKVK5SKNAmXeieufjUCslRI7Ltnt/exec";
+    function crc16(texto) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < texto.length; i++) {
+        crc ^= texto.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+    function campoPix(id, valor) { return id + String(valor.length).padStart(2, "0") + valor; }
+    function gerarPix(valor) {
+      const chave = byId("pixKeyText").textContent.trim();
+      const mai = campoPix("00", "br.gov.bcb.pix") + campoPix("01", chave);
+      let payload = campoPix("00", "01") + campoPix("26", mai) + campoPix("52", "0000") + campoPix("53", "986")
+        + campoPix("54", Number(valor).toFixed(2)) + campoPix("58", "BR")
+        + campoPix("59", "LARISSA CAROLINE DIAS PER") + campoPix("60", "SAO PAULO")
+        + campoPix("62", campoPix("05", "***")) + "6304";
+      return payload + crc16(payload);
+    }
+    function abrirPix(cota, valor, payload) {
+      pixCotaAtual = cota || "Outro valor";
+      pixValorAtual = valor ? String(valor) : "";
+      pixPayloadAtual = payload || "";
+      byId("pixStep1").hidden = false;
+      byId("pixStep2").hidden = true;
+      byId("pixCustomValue").hidden = Boolean(valor);
+      byId("pixCustomValue").value = "";
+      byId("pixModalTitle").textContent = pixCotaAtual;
+      byId("pixModalValue").textContent = valor ? `R$ ${Number(valor).toLocaleString("pt-BR")}` : "Escolha o valor do presente";
+      byId("pixModalMessage").classList.remove("show");
+      pixModal.classList.add("open");
+    }
     document.querySelectorAll("[data-pix]").forEach((button) => {
-      button.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(button.dataset.pix);
-          const original = button.textContent;
-          button.textContent = "Pix copiado!";
-          setTimeout(() => { button.textContent = original; }, 2200);
-        } catch (error) {
-          window.prompt("Copie o Pix:", button.dataset.pix);
-        }
-      });
+      button.addEventListener("click", () => abrirPix(button.dataset.cota, button.dataset.valor, button.dataset.pix));
+    });
+    byId("copyPixBtn").addEventListener("click", () => abrirPix("Outro valor", "", ""));
+    byId("pixClose").addEventListener("click", () => pixModal.classList.remove("open"));
+    pixModal.addEventListener("click", (event) => { if (event.target === pixModal) pixModal.classList.remove("open"); });
+    byId("pixContinue").addEventListener("click", async () => {
+      const nome = byId("pixSenderName").value.trim();
+      if (!nome) { window.alert("Escreva seu nome."); return; }
+      if (!pixPayloadAtual) {
+        const custom = byId("pixCustomValue").value;
+        if (!custom || Number(custom) <= 0) { window.alert("Digite o valor do presente."); return; }
+        pixValorAtual = custom;
+        pixPayloadAtual = gerarPix(custom);
+      }
+      byId("pixContinue").disabled = true;
+      try {
+        await fetch(PLANILHA_URL, {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ tipo: "mensagem", nome, cota: pixCotaAtual, valor: pixValorAtual, mensagem: byId("pixMessage").value.trim(), status: "Aguardando pagamento" })
+        });
+      } catch (error) {}
+      byId("pixContinue").disabled = false;
+      byId("pixStep1").hidden = true;
+      byId("pixStep2").hidden = false;
+      byId("pixQr").innerHTML = "";
+      if (window.QRCode) new QRCode(byId("pixQr"), { text: pixPayloadAtual, width: 220, height: 220 });
+    });
+    byId("pixCopyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pixPayloadAtual);
+        byId("pixCopyBtn").textContent = "Pix copiado! Cole no seu banco";
+        setTimeout(() => { byId("pixCopyBtn").textContent = "Copiar código Pix"; }, 2600);
+      } catch (error) { window.prompt("Copie o Pix:", pixPayloadAtual); }
+    });
+    byId("pixPaidBtn").addEventListener("click", async () => {
+      const nome = byId("pixSenderName").value.trim();
+      try {
+        await fetch(PLANILHA_URL, {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ tipo: "mensagem", nome, cota: pixCotaAtual, valor: pixValorAtual, mensagem: byId("pixMessage").value.trim(), status: "Já pagou" })
+        });
+      } catch (error) {}
+      const box = byId("pixModalMessage");
+      box.textContent = "Muito obrigado pelo carinho! Recebemos seu presente.";
+      box.classList.remove("error"); box.classList.add("show");
+      byId("pixStep2").hidden = true;
     });
     loadInvite();
   </script>
