@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5B2D25">
+  <meta name="description" content="Celebre conosco o casamento de Larissa e Vinicius. 27 de fevereiro de 2027.">
+  <title>Larissa & Vinicius | Nosso Casamento</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: "Milton One";
+      src:
+        url("fonts/MiltonOne.woff2") format("woff2"),
+        url("fonts/MiltonOne.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --brown: #5B2D25;
+      --brown-deep: #43201A;
+      --brown-lift: #6E382D;
+      --paper: #FBF8F5;
+      --white: #fff;
+      --ink: #4B2620;
+      --ink-soft: #85635A;
+      --accent: #9B5E49;
+      --line: #E8DCD3;
+      --gold: #B88E6F;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --script: "Alex Brush", "Pinyon Script", "Milton One", cursive;
+      --sans: "Montserrat", Arial, sans-serif;
+      --shadow: 0 18px 55px rgba(60, 30, 22, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #E9E3DE;
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .site {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease, transform 1s cubic-bezier(.2, .75, .25, 1);
+    }
+
+    body.invite-revealed .site {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section {
+      padding: 62px 30px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: block;
+      margin: 0 0 15px;
+      color: var(--ink-soft);
+      font: 500 .64rem/1.7 var(--sans);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .script-title {
+      color: var(--accent);
+      font: 400 2.7rem/1.05 var(--script);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .main-title {
+      color: var(--ink);
+      font: 500 2.5rem/1.08 var(--serif);
+      margin: 0 0 24px;
+    }
+
+    p {
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      margin: 0 0 17px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    /* Seções reveladas ao clicar nos botões */
+    .reveal-section {
+      animation: fadeSlideUp .38s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Envelope / Abertura */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow: hidden;
+      background: rgba(0, 0, 0, .6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1400px;
+      transition: opacity .35s ease, visibility .35s ease, transform .35s ease;
+    }
+
+    .envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.035);
+      transition: opacity .85s ease, visibility .85s ease, transform 1s ease;
+    }
+
+    .envelope-overlay .envelope-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 500px;
+      object-fit: cover;
+      object-position: center;
+      transform-origin: 50% 55%;
+    }
+
+    .envelope-open-hit {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 220px;
+      height: 220px;
+      background: transparent !important;
+      border: none;
+      box-shadow: none !important;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+      z-index: 20;
+      cursor: pointer;
+    }
+
+    .open-label {
+      position: absolute;
+      left: 50%;
+      top: calc(81% + 6px);
+      width: 220px;
+      height: 55px;
+      transform: translateX(-50%);
+      overflow: visible;
+      pointer-events: none;
+      animation: brilhoTexto 2.5s ease-in-out infinite;
+    }
+
+    .open-label text {
+      fill: #89572F;
+      font-family: var(--serif);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
+      filter: drop-shadow(0 1px 2px rgba(255, 255, 255, .9));
+    }
+
+    @keyframes brilhoTexto {
+      0%, 100% {
+        opacity: .85;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .envelope-overlay .envelope-open-hit:focus-visible {
+      outline: 3px solid #9b6b36;
+      outline-offset: -8px;
+    }
+
+    .envelope-overlay.opening .envelope-art {
+      animation: envelopeOpen .6s ease forwards;
+    }
+
+    @keyframes envelopeOpen {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      45% {
+        transform: scale(1.035);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-4vh) scale(1.08);
+        opacity: 0;
+      }
+    }
+
+    /* Hero & Arco */
+    .hero {
+      position: relative;
+      height: min(58vh, 460px);
+      min-height: 340px;
+      overflow: hidden;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(40, 20, 14, .38), transparent 55%);
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 22%;
+      z-index: 1;
+      background: linear-gradient(180deg, transparent, var(--paper));
+    }
+
+    .hero-names {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      padding: 0 20px;
+      text-shadow: 0 2px 16px rgba(30, 12, 6, .45);
+    }
+
+    .hero-names small {
+      display: block;
+      font: 600 .68rem var(--serif);
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    .hero-names span.names {
+      display: block;
+      margin-top: 8px;
+      font: 400 3.1rem/1.02 var(--script);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-names .and {
+      font-size: 1.65rem;
+      margin: 0 .18em;
+    }
+
+    .arch-wrap {
+      position: relative;
+      z-index: 3;
+      margin-top: -125px;
+      padding: 0 22px;
+    }
+
+    .arch {
+      width: 100%;
+      border-radius: 260px 260px 24px 24px;
+      text-align: center;
+      color: #FBEFE6;
+      padding: 46px 25px 45px;
+      background: linear-gradient(170deg, var(--brown-lift), var(--brown) 40%, var(--brown-deep));
+      box-shadow: 0 22px 50px rgba(60, 28, 20, .32);
+    }
+
+    .arch p {
+      color: #F0DDD0;
+      margin: 0;
+    }
+
+    .monogram {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 24px;
+      border: 1px solid rgba(251, 239, 230, .55);
+      border-radius: 50%;
+      font: italic 500 1.7rem/1 var(--serif);
+    }
+
+    .verse {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .verse .texto-versiculo {
+      font-family: var(--serif);
+      font-size: 1.30rem;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.7;
+      display: block;
+      color: #F5E7DB;
+      max-width: 90%;
+      margin: 0 auto;
+    }
+
+    .versiculo-ref {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--sans);
+      font-size: .55rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #E3CBBB;
+    }
+
+    .pais-title {
+      display: block;
+      margin-top: 46px;
+      margin-bottom: 28px;
+      font-size: .64rem;
+      font-weight: 500;
+      letter-spacing: .24em;
+      color: #E3CBBB;
+    }
+
+    .arch-names {
+      font-family: var(--script);
+      font-style: normal;
+      font-size: 6.8rem;
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: 0.02em;
+      color: #fff;
+      margin: 18px 0 34px;
+      padding: 0 12px;
+    }
+
+    .arch-names .and {
+      display: block;
+      font-size: 1.85rem;
+      line-height: 1.05;
+      margin: 6px 0;
+    }
+
+    .arch-label {
+      display: block;
+      margin-top: 36px;
+      margin-bottom: 10px;
+      color: #F0DDD0;
+      font: 600 .54rem/1.6 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .arch-date .day {
+      display: block;
+      margin-top: 0;
+      font: 500 .75rem var(--sans);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: #E3CBBB;
+    }
+
+    .arch-date .big {
+      display: block;
+      margin: 10px 0;
+      font: italic 500 2.3rem/1.1 var(--serif);
+      color: #fff;
+    }
+
+    .caps {
+      display: block;
+      text-align: center;
+      font: 500 .72rem var(--sans);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: -4px;
+    }
+
+    /* Contagem regressiva */
+    .countdown {
+      background: #F3ECE6;
+      text-align: center;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .time-box {
+      padding: 15px 5px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .55);
+    }
+
+    .time-number {
+      display: block;
+      font: 500 2rem/1.1 var(--serif);
+      color: var(--brown);
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 6px;
+      font: 500 .55rem var(--sans);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* Programação e local */
+    .schedule-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 18px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .schedule-time {
+      font: 500 1.15rem var(--serif);
+      color: var(--accent);
+    }
+
+    .schedule-info h3,
+    .gift-item h3 {
+      margin: 0 0 7px;
+      font: 600 1.35rem var(--serif);
+      color: var(--ink);
+    }
+
+    .schedule-info p {
+      font-size: .98rem;
+    }
+
+    .address {
+      font: 500 .72rem/1.8 var(--sans);
+      color: var(--ink-soft);
+      margin: 12px 0;
+    }
+
+    /* Navegação rápida */
+    .quick-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      padding: 18px 18px 20px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quick-nav-btn {
+      display: flex;
+      min-height: 66px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 5px;
+      border: 1px solid #DCC8B5;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #fffdf9, #F5EEE6);
+      color: var(--brown);
+      font: 600 .58rem/1.25 var(--sans);
+      letter-spacing: .045em;
+      text-align: center;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .quick-nav-btn:hover {
+      background: #F0E4D7;
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .quick-nav-btn.is-active {
+      background: #EFE1D3;
+      border-color: var(--brown);
+      box-shadow: inset 0 0 0 1px var(--brown);
+    }
+
+    .quick-nav-icon {
+      color: var(--gold);
+      font: 400 1.25rem/1 var(--serif);
+    }
+
+    #programacao,
+    #vestimenta,
+    #presentes,
+    #rsvp {
+      scroll-margin-top: 18px;
+    }
+
+    @media (max-width: 360px) {
+      .quick-nav {
+        gap: 6px;
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+
+      .quick-nav-btn {
+        font-size: .52rem;
+        letter-spacing: .02em;
+      }
+    }
+
+    /* Paleta, vestimenta, presentes e RSVP */
+    .outline-btn {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      padding: 10px 17px;
+      background: transparent;
+      color: var(--brown);
+      font: 600 .65rem var(--sans);
+      letter-spacing: .08em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .dress-card {
+      padding: 22px;
+      background: #F4EDE7;
+      border: 1px solid var(--line);
+    }
+
+    .dress-card p {
+      font-size: .95rem;
+    }
+
+    .dress-heading {
+      text-align: center;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .dress-heading strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .ornament {
+      width: 55px;
+      height: 1px;
+      background: var(--gold);
+      margin: 20px auto;
+    }
+
+    .gift-intro {
+      text-align: center;
+    }
+
+    .gift-list {
+      margin: 28px 0;
+    }
+
+    .gift-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gift-item h3 {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .gift-item small {
+      font: 400 .65rem var(--sans);
+      color: var(--ink-soft);
+    }
+
+    .gift-price {
+      white-space: nowrap;
+      font: 600 .9rem var(--sans);
+      color: var(--accent);
+    }
+
+    .pix-box {
+      padding: 22px;
+      background: #F4EDE7;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
+
+    .pix-key {
+      font: 600 1.1rem var(--sans);
+      letter-spacing: .08em;
+      color: var(--brown);
+      margin: 15px 0;
+    }
+
+    .thanks {
+      margin: 28px 0 5px;
+    }
+
+    .signature {
+      font: 400 2.7rem var(--script);
+      color: var(--accent);
+    }
+
+    .rsvp-card {
+      padding: 24px 20px;
+      background: #F4EDE7;
+      border: 1px solid var(--line);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      min-height: 49px;
+      padding: 12px 14px;
+      border: 1px solid #DCCBC0;
+      border-radius: 2px;
+      background: #fff;
+      color: var(--ink);
+      font: 400 .78rem var(--sans);
+    }
+
+    .form-group input::placeholder {
+      color: #9A8278;
+    }
+
+    .guest-welcome {
+      padding: 15px;
+      margin-bottom: 20px;
+      background: #fff;
+      border-left: 3px solid var(--gold);
+    }
+
+    .guest-welcome span {
+      display: block;
+      font: 500 .6rem var(--sans);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .guest-welcome strong {
+      display: block;
+      margin-top: 4px;
+      font: 600 1.35rem var(--serif);
+      color: var(--brown);
+    }
+
+    .rsvp-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .rsvp-btn {
+      min-height: 48px;
+      padding: 10px 8px;
+      border: 1px solid #DCCBC0;
+      background: #fff;
+      color: var(--ink-soft);
+      font: 500 .65rem var(--sans);
+      cursor: pointer;
+    }
+
+    .rsvp-btn.active {
+      border-color: var(--brown);
+      background: var(--brown);
+      color: #fff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 12px;
+      border: 0;
+      background: var(--brown);
+      color: #fff;
+      font: 600 .7rem var(--sans);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .submit-btn:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 18px;
+      padding: 15px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font: 500 .8rem/1.7 var(--sans);
+    }
+
+    .form-message.show {
+      display: block;
+    }
+
+    .form-message.error {
+      border-color: #B96B5B;
+      color: #8D3529;
+    }
+
+    .form-message p {
+      font: 400 .85rem/1.7 var(--sans);
+      margin: 7px 0 0;
+    }
+
+    /* Rodapé */
+    .footer {
+      padding: 55px 25px;
+      text-align: center;
+      background: var(--brown-deep);
+    }
+
+    .footer .script-title {
+      color: #E7C8B1;
+    }
+
+    .couple-names {
+      margin: 8px 0 18px;
+      color: #fff;
+      font: 400 2.9rem/1.02 var(--script);
+      letter-spacing: 0.02em;
+    }
+
+    .footer .eyebrow {
+      color: #E3CBBB;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 52px 24px;
+      }
+
+      .hero {
+        height: 340px;
+      }
+
+      .arch-wrap {
+        margin-top: -80px;
+        padding: 0 12px;
+      }
+
+      .arch {
+        border-radius: 210px 210px 20px 20px;
+        padding: 44px 20px 45px;
+      }
+
+      .pais-title {
+        margin-top: 42px;
+        margin-bottom: 24px;
+      }
+
+      .arch-names {
+        margin: 14px 0 30px;
+        font-family: var(--script);
+        font-style: normal;
+        font-weight: 400;
+        font-size: 3.9rem;
+        line-height: 0.95;
+        letter-spacing: 0.02em;
+        color: #fff;
+      }
+
+      .arch-names .and {
+        font-size: 1.65rem;
+        margin: 4px 0;
+      }
+
+      .arch-label {
+        margin-top: 32px;
+        margin-bottom: 8px;
+      }
+
+      .verse {
+        font-size: .9rem;
+        line-height: 1.7;
+      }
+
+      .countdown-grid {
+        gap: 5px;
+      }
+
+      .time-number {
+        font-size: 1.65rem;
+      }
+    }
+
+    @media (min-aspect-ratio: 9/16) {
+      .envelope-overlay .envelope-art {
+        object-fit: contain;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .envelope-overlay.opening .envelope-art {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="locked">
+  <div class="envelope-overlay" id="envelopeOverlay" aria-label="Envelope do convite de casamento">
+    <img class="envelope-art"
+         src="envelope_lv.png"
+         alt="Envelope de casamento em papel marfim, com flores brancas e selo dourado com as iniciais L V">
+
+    <button class="envelope-open-hit"
+            id="openEnvelope"
+            type="button"
+            aria-label="Clique para abrir">
+      <svg class="open-label" viewBox="0 0 220 55" aria-hidden="true">
+        <defs>
+          <path id="curvaClique" d="M 12 -20 Q 110 75 208 -20" />
+        </defs>
+        <text>
+          <textPath href="#curvaClique" startOffset="50%" text-anchor="middle">
+            CLIQUE PARA ABRIR
+          </textPath>
+        </text>
+      </svg>
+    </button>
+  </div>
+
+  <main class="site" id="inviteContent">
+    <header class="hero">
+      <img src="foto_casal.png" alt="Celebração de casamento">
+      <div class="hero-names">
+        <small>Casamento de</small>
+        <span class="names">Larissa <span class="and">e</span> Vinicius</span>
+      </div>
+    </header>
+
+    <div class="arch-wrap" id="convite">
+      <div class="arch">
+        <div class="monogram" aria-hidden="true">L V</div>
+        <p class="verse">
+          <span class="texto-versiculo">
+            “Este é o dia que fez o Senhor;<br>
+            regozijemo-nos e alegremo-nos nele.”
+          </span>
+          <span class="versiculo-ref">
+            SALMOS 118:24
+          </span>
+        </p>
+
+        <div class="center">
+          <span class="eyebrow pais-title">JUNTAMENTE COM SEUS PAIS</span>
+        </div>
+
+        <h1 class="arch-names">Larissa<span class="and">e</span>Vinicius</h1>
+        <span class="arch-label">Convidam para celebrar seu casamento</span>
+        <div class="arch-date">
+          <span class="day">Sábado</span>
+          <span class="big">27. fev. 2027</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="quick-nav" aria-label="Navegação rápida do convite">
+      <button class="quick-nav-btn" type="button" data-target="rsvp">
+        <span class="quick-nav-icon" aria-hidden="true">✉</span>
+        <span>Confirmar Presença</span>
+      </button>
+      <button class="quick-nav-btn" type="button" data-target="programacao">
+        <span class="quick-nav-icon" aria-hidden="true">✧</span>
+        <span>Localização</span>
+      </button>
+      <button class="quick-nav-btn" type="button" data-target="presentes">
+        <span class="quick-nav-icon" aria-hidden="true">♡</span>
+        <span>Lista de Presentes</span>
+      </button>
+    </nav>
+
+    <section class="waiting center">
+      <div class="script-title">Esperamos</div>
+      <span class="caps">por você!</span>
+    </section>
+
+    <section class="countdown">
+      <div class="countdown-grid" aria-label="Contagem regressiva">
+        <div class="time-box"><span class="time-number" id="days">000</span><span class="time-label">Dias</span></div>
+        <div class="time-box"><span class="time-number" id="hours">00</span><span class="time-label">Horas</span></div>
+        <div class="time-box"><span class="time-number" id="minutes">00</span><span class="time-label">Minutos</span></div>
+        <div class="time-box"><span class="time-number" id="seconds">00</span><span class="time-label">Segundos</span></div>
+      </div>
+    </section>
+
+    <section id="vestimenta" class="reveal-section" hidden>
+      <div class="center">
+        <div class="script-title">Para Vestir</div>
+      </div>
+      <div class="dress-card">
+        <p class="dress-heading">Traje esporte fino. Para nossa celebração, sugerimos elegância, leveza e conforto.</p>
+        <p class="center"><em>Pedimos gentilmente que branco, off-white, marfim e tons muito próximos sejam reservados exclusivamente à noiva.</em></p>
+      </div>
+    </section>
+
+    <section id="programacao" class="reveal-section" hidden>
+      <div class="script-title">o grande dia</div>
+      <h2 class="main-title">Programação</h2>
+      <div class="schedule-item">
+        <div class="schedule-time">11h00</div>
+        <div class="schedule-info">
+          <h3>Casamento civil</h3>
+          <p>A celebração que marcará oficialmente o início da nossa nova jornada.</p>
+          <div class="address">Cartório Tucuruvi<br>Av. Nova Cantareira, 2503 · Tucuruvi</div>
+          <a class="outline-btn" href="https://www.google.com/maps/place/Av.+Nova+Cantareira,+2503+-+Tucuruvi,+S%C3%A3o+Paulo+-+SP,+02341-000/@-23.47623,-46.6146215,17z/" target="_blank" rel="noopener noreferrer">Ver localização ↗️</a>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">13h00</div>
+        <div class="schedule-info">
+          <h3>Recepção</h3>
+          <p>Um almoço intimista, preparado com carinho para celebrarmos nossa união com pessoas especiais.</p>
+          <div class="address">Raízes Tucuruvi · Jacarandá<br>Av. Guapira, 117 · Tucuruvi</div>
+          <a class="outline-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ra%C3%ADzes+Tucuruvi+Jacarand%C3%A1+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">Ver localização ↗️</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="presentes" class="reveal-section" hidden>
+      <div class="center">
+        <div class="script-title">com carinho</div>
+        <h2 class="main-title">Construindo nossa história</h2>
+        <div class="ornament"></div>
+        <p class="gift-intro">Como forma de presente, preparamos algumas cotas simbólicas para vocês fazerem parte dos nossos sonhos e dessa nova etapa das nossas vidas.</p>
+      </div>
+      <div class="gift-list">
+        <div class="gift-item"><div><h3>Café da manhã a dois</h3><small>Pequenos momentos especiais</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e7520400005303986540580.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63047C02" title="Copiar Pix de R$ 80">R$ 80</button></div>
+        <div class="gift-item"><div><h3>Um brinde aos noivos</h3><small>Celebrando o nosso amor</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406120.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63045CF1" title="Copiar Pix de R$ 120">R$ 120</button></div>
+        <div class="gift-item"><div><h3>Jantar romântico</h3><small>Criando novas memórias</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406200.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63048934" title="Copiar Pix de R$ 200">R$ 200</button></div>
+        <div class="gift-item"><div><h3>Um mimo para o nosso lar</h3><small>Construindo nossa história</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406300.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***6304E92D" title="Copiar Pix de R$ 300">R$ 300</button></div>
+        <div class="gift-item"><div><h3>Um pedacinho do futuro</h3><small>Realizando nossos sonhos</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406500.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***6304B95A" title="Copiar Pix de R$ 500">R$ 500</button></div>
+      </div>
+      <div class="pix-box">
+        <span class="eyebrow">Contribuição via PIX</span>
+        <p>Também é possível nos presentear com um valor de sua escolha.</p>
+        <div class="pix-key" id="pixKeyText">9850b536-76d3-40af-91fd-156a804ac4e7</div>
+        <button class="outline-btn" id="copyPixBtn" type="button" style="width:100%">Copiar chave PIX</button>
+      </div>
+      <p class="thanks center">Agradecemos por fazer parte da nossa história</p>
+      <div class="signature center">Larissa &amp; Vinicius</div>
+    </section>
+
+    <section id="rsvp" class="reveal-section" hidden>
+      <div class="center">
+        <div class="script-title">esperamos você</div>
+        <h2 class="main-title">Confirme sua presença</h2>
+        <p>Será uma alegria compartilhar esse dia com você.</p>
+      </div>
+      <form class="rsvp-card" id="rsvpForm">
+        <div class="guest-welcome">
+          <span>Preencha seus dados</span>
+          <strong id="guestName">Confirmação de presença</strong>
+        </div>
+        <div class="form-group">
+          <input id="guestNameInput" name="nome" type="text" placeholder="Seu nome completo" maxlength="120" autocomplete="name" required>
+          <input id="guestPhone" name="telefone" type="tel" placeholder="Telefone / WhatsApp (opcional)" maxlength="30" autocomplete="tel">
+        </div>
+        <span class="eyebrow" style="margin-bottom:8px">Estará conosco?</span>
+        <div class="rsvp-options">
+          <button class="rsvp-btn active" type="button" data-status="Sim" aria-pressed="true">Com alegria, sim</button>
+          <button class="rsvp-btn" type="button" data-status="Não" aria-pressed="false">Infelizmente, não</button>
+        </div>
+        <div class="form-group" style="margin-top:24px">
+          <select id="companions" name="acompanhantes" aria-label="Quantidade de acompanhantes">
+            <option value="0">Apenas eu</option>
+            <option value="1">Eu + 1 acompanhante</option>
+            <option value="2">Eu + 2 acompanhantes</option>
+            <option value="3">Eu + 3 acompanhantes</option>
+            <option value="4">Eu + 4 acompanhantes</option>
+            <option value="5">Eu + 5 acompanhantes</option>
+          </select>
+        </div>
+        <button class="submit-btn" type="submit" id="submitBtn">Enviar confirmação</button>
+        <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="script-title">até breve,</div>
+        <h2 class="couple-names">Larissa &amp; Vinicius</h2>
+        <span class="eyebrow">27 de fevereiro de 2027</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const API_URL = (window.RSVP_API_URL || "").replace(/\/$/, "");
+    const weddingDate = new Date(2027, 1, 27, 11, 0, 0).getTime();
+    const byId = (id) => document.getElementById(id);
+
+    function updateCountdown() {
+      const diff = weddingDate - Date.now();
+      const values = diff > 0
+        ? {
+            days: Math.floor(diff / 86400000),
+            hours: Math.floor((diff % 86400000) / 3600000),
+            minutes: Math.floor((diff % 3600000) / 60000),
+            seconds: Math.floor((diff % 60000) / 1000),
+          }
+        : { days: 0, hours: 0, minutes: 0, seconds: 0 };
+
+      byId("days").textContent = values.days;
+      byId("hours").textContent = String(values.hours).padStart(2, "0");
+      byId("minutes").textContent = String(values.minutes).padStart(2, "0");
+      byId("seconds").textContent = String(values.seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Revelar seções ao clicar nos botões de navegação rápida
+    const navButtons = document.querySelectorAll(".quick-nav-btn");
+    const revealSections = document.querySelectorAll(".reveal-section");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+        const targetSection = byId(targetId);
+        if (!targetSection) return;
+
+        // Se clicar em "Localização", mostra Programação e Vestimenta
+        const idsToShow = targetId === "programacao"
+          ? ["programacao", "vestimenta"]
+          : [targetId];
+
+        revealSections.forEach((sec) => {
+          sec.hidden = !idsToShow.includes(sec.id);
+        });
+
+        navButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+
+        requestAnimationFrame(() => {
+          targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    });
+
+    const overlay = byId("envelopeOverlay");
+    const openButton = byId("openEnvelope");
+
+    openButton.addEventListener("click", () => {
+      if (overlay.classList.contains("opening")) return;
+      openButton.disabled = true;
+      overlay.classList.add("opening");
+
+      setTimeout(() => {
+        document.body.classList.add("invite-revealed");
+        document.body.classList.remove("locked");
+        overlay.classList.add("opened");
+      }, 350);
+
+      setTimeout(() => {
+        overlay.remove();
+      }, 900);
+    });
+
+    byId("copyPixBtn").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      const pixKey = byId("pixKeyText").textContent.trim();
+
+      try {
+        await navigator.clipboard.writeText(pixKey);
+        button.textContent = "Chave PIX copiada!";
+      } catch {
+        window.prompt("Copie a chave PIX:", pixKey);
+        button.textContent = "Copie a chave exibida";
+      }
+
+      setTimeout(() => {
+        button.textContent = "Copiar chave PIX";
+      }, 2500);
+    });
+
+    const form = byId("rsvpForm");
+    const submitBtn = byId("submitBtn");
+    const formMessage = byId("formMessage");
+    const companionSelect = byId("companions");
+    const inviteCode = new URLSearchParams(window.location.search).get("codigo");
+
+    let attendanceStatus = "Sim";
+    let inviteLoaded = false;
+
+    function showMessage(message, isError = false) {
+      formMessage.textContent = message;
+      formMessage.classList.toggle("error", isError);
+      formMessage.classList.add("show");
+    }
+
+    function setCompanionOptions(maximum) {
+      companionSelect.innerHTML = "";
+      for (let i = 0; i <= maximum; i++) {
+        const option = document.createElement("option");
+        option.value = String(i);
+        option.textContent = i === 0 ? "Apenas eu" : `Eu + ${i} acompanhante${i > 1 ? "s" : ""}`;
+        companionSelect.appendChild(option);
+      }
+    }
+
+    function loadInvite() {
+      inviteLoaded = true;
+      companionSelect.disabled = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Enviar confirmação";
+    }
+
+    document.querySelectorAll(".rsvp-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        attendanceStatus = button.dataset.status;
+        document.querySelectorAll(".rsvp-btn").forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+
+        companionSelect.disabled = attendanceStatus === "Não" || !inviteLoaded;
+        if (attendanceStatus === "Não") {
+          companionSelect.value = "0";
+        }
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!inviteLoaded) {
+        showMessage("Não foi possível validar o convite. Atualize a página e tente novamente.", true);
+        return;
+      }
+
+      formMessage.classList.remove("show");
+
+      const payload = {
+        nome: byId("guestNameInput").value.trim(),
+        telefone: byId("guestPhone").value.trim(),
+        confirmado: attendanceStatus,
+        acompanhantes: attendanceStatus === "Sim" ? Number(companionSelect.value) : 0,
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      try {
+        await fetch("https://script.google.com/macros/s/AKfycbyzTq02Ztlx348qLgbiQhtlmKwYbUsZ0QgdMWWvpKVK5SKNAmXeieufjUCslRI7Ltnt/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(payload),
+        });
+
+        const result = { nome: payload.nome };
+
+        form
+          .querySelectorAll(".form-group, .eyebrow, .rsvp-options, .submit-btn")
+          .forEach((element) => {
+            element.hidden = true;
+          });
+
+        const confirmation = document.createElement("div");
+        confirmation.innerHTML = "<strong>Resposta registada com sucesso!</strong>";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = `Obrigado, ${
+          result.nome || byId("guestName").textContent
+        }. Estamos muito felizes por partilhar este momento consigo.`;
+
+        formMessage.replaceChildren(confirmation, paragraph);
+        formMessage.classList.remove("error");
+        formMessage.classList.add("show");
+      } catch (error) {
+        showMessage(
+          error.message.includes("Failed to fetch")
+            ? "Não foi possível ligar ao servidor. Verifique se a API está publicada e tente novamente."
+            : error.message,
+          true
+        );
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Tentar novamente";
+      }
+    });
+
+
+    document.querySelectorAll("[data-pix]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.pix);
+          const original = button.textContent;
+          button.textContent = "Pix copiado!";
+          setTimeout(() => { button.textContent = original; }, 2200);
+        } catch (error) {
+          window.prompt("Copie o Pix:", button.dataset.pix);
+        }
+      });
+    });
+    loadInvite();
+  </script>
+</body>
+</html>
