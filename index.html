@@ -944,7 +944,7 @@
         <span class="arch-label">Convidam para celebrar seu casamento</span>
         <div class="arch-date">
           <span class="day">Sábado</span>
-          <span class="big">27. fevereiro. 2027</span>
+          <span class="big">27. fev. 2027</span>
         </div>
       </div>
     </div>
@@ -1019,11 +1019,11 @@
         <p class="gift-intro">Como forma de presente, preparamos algumas cotas simbólicas para vocês fazerem parte dos nossos sonhos e dessa nova etapa das nossas vidas.</p>
       </div>
       <div class="gift-list">
-        <div class="gift-item"><div><h3>Café da manhã a dois</h3><small>Pequenos momentos especiais</small></div><span class="gift-price">R$ 80</span></div>
-        <div class="gift-item"><div><h3>Um brinde aos noivos</h3><small>Celebrando o nosso amor</small></div><span class="gift-price">R$ 120</span></div>
-        <div class="gift-item"><div><h3>Jantar romântico</h3><small>Criando novas memórias</small></div><span class="gift-price">R$ 200</span></div>
-        <div class="gift-item"><div><h3>Um mimo para o nosso lar</h3><small>Construindo nossa história</small></div><span class="gift-price">R$ 300</span></div>
-        <div class="gift-item"><div><h3>Um pedacinho do futuro</h3><small>Realizando nossos sonhos</small></div><span class="gift-price">R$ 500</span></div>
+        <div class="gift-item"><div><h3>Café da manhã a dois</h3><small>Pequenos momentos especiais</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e7520400005303986540580.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63047C02" title="Copiar Pix de R$ 80">R$ 80</button></div>
+        <div class="gift-item"><div><h3>Um brinde aos noivos</h3><small>Celebrando o nosso amor</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406120.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63045CF1" title="Copiar Pix de R$ 120">R$ 120</button></div>
+        <div class="gift-item"><div><h3>Jantar romântico</h3><small>Criando novas memórias</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406200.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***63048934" title="Copiar Pix de R$ 200">R$ 200</button></div>
+        <div class="gift-item"><div><h3>Um mimo para o nosso lar</h3><small>Construindo nossa história</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406300.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***6304E92D" title="Copiar Pix de R$ 300">R$ 300</button></div>
+        <div class="gift-item"><div><h3>Um pedacinho do futuro</h3><small>Realizando nossos sonhos</small></div><button class="gift-price" type="button" data-pix="00020126580014br.gov.bcb.pix01369850b536-76d3-40af-91fd-156a804ac4e75204000053039865406500.005802BR5925LARISSA CAROLINE DIAS PER6009SAO PAULO62070503***6304B95A" title="Copiar Pix de R$ 500">R$ 500</button></div>
       </div>
       <div class="pix-box">
         <span class="eyebrow">Contribuição via PIX</span>
@@ -1058,6 +1058,11 @@
         <div class="form-group" style="margin-top:24px">
           <select id="companions" name="acompanhantes" aria-label="Quantidade de acompanhantes">
             <option value="0">Apenas eu</option>
+            <option value="1">Eu + 1 acompanhante</option>
+            <option value="2">Eu + 2 acompanhantes</option>
+            <option value="3">Eu + 3 acompanhantes</option>
+            <option value="4">Eu + 4 acompanhantes</option>
+            <option value="5">Eu + 5 acompanhantes</option>
           </select>
         </div>
         <button class="submit-btn" type="submit" id="submitBtn">Enviar confirmação</button>
@@ -1269,6 +1274,19 @@
       }
     });
 
+
+    document.querySelectorAll("[data-pix]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.pix);
+          const original = button.textContent;
+          button.textContent = "Pix copiado!";
+          setTimeout(() => { button.textContent = original; }, 2200);
+        } catch (error) {
+          window.prompt("Copie o Pix:", button.dataset.pix);
+        }
+      });
+    });
     loadInvite();
   </script>
 </body>
